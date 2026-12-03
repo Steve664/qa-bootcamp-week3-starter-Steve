@@ -30,3 +30,17 @@ pytest -v tests/test_shop_data.py
 - **`tests/conftest.py`** – Contains shared fixtures for creating and cleaning up test carts and opening the SQLite database in read-only mode.
 
 The tests use pytest and make API requests to the Practice Software Testing API. The database tests read from `data/shop.db` without modifying its contents.
+
+## Running Tests
+
+Run the regression test suite in `tests/`:
+
+```bash
+pytest
+```
+
+Run today's experiments in `experiments/`:
+
+```bash
+pytest experiments/
+```
