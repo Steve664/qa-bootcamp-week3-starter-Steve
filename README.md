@@ -1,64 +1,32 @@
-# QA Bootcamp: Week 3 starter
+## Running the Tests
 
-This is your starting point for Week 3. Create your own copy with **Use this template**, then clone your copy.
+### Install dependencies
 
-## What's in here
-
-| Folder | What it's for |
-|---|---|
-| `data/` | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items). |
-| `sql/` | Your SQL queries go here. |
-| `python_basics/` | Your Python practice scripts go here. |
-| `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
-| `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
-
-## Week 3 files
-
-- [`sql/data-quality.sql`](sql/data-quality.sql) checks the shop database for orphaned orders, duplicate customer emails, and invalid product stock values.
-- [`python_basics/`](python_basics/) contains small examples of conditionals, dictionaries, and functions. Its `profile-validator.py` example demonstrates safely checking a user's notification setting.
-
-
-## You need
-
-Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
-
-## Set up
-
-Create a virtual environment in the project folder:
-
-```bash
-python3 -m venv venv
-```
-
-Activate it.
-
-Mac or Linux:
-
-```bash
-source venv/bin/activate
-```
-
-Windows:
-
-```
-venv\Scripts\activate
-```
-
-Install the packages:
+Activate your virtual environment and install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the tests
+### Run all tests
+
+From the project root, run:
 
 ```bash
-pytest
+pytest -v
 ```
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+To run a specific test file:
 
-```python
-from chatbot import ask, all_answers
-from agent import run_agent
+```bash
+pytest -v tests/test_cart.py
+pytest -v tests/test_shop_data.py
 ```
+
+### Test File Coverage
+
+- **`tests/test_cart.py`** – Tests adding a product to a cart, checking the cart contents and quantity, and verifying that a missing quantity is rejected.
+- **`tests/test_shop_data.py`** – Checks database data quality by verifying that every order belongs to an existing customer and that customer email addresses are unique.
+- **`tests/conftest.py`** – Contains shared fixtures for creating and cleaning up test carts and opening the SQLite database in read-only mode.
+
+The tests use pytest and make API requests to the Practice Software Testing API. The database tests read from `data/shop.db` without modifying its contents.
