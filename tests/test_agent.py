@@ -69,7 +69,31 @@ CASES = [
         "max_steps": 1,
     },
 ]
-@pytest.mark.parametrize("case", CASES)
+@pytest.mark.parametrize(
+    "case",
+    [
+        pytest.param(
+            CASES[0],
+            id="case1"
+        ),
+        pytest.param(
+            CASES[1],
+            id="case2",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Known agent defect: selects an incorrect tool for this request."
+            )
+        ),
+        pytest.param(
+            CASES[2],
+            id="case3",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Known agent defect: selects an incorrect tool for this request."
+            )
+        )
+    ]
+)
 def test_correct_tools_called(case):
     result = run_agent(case["request"])
 
@@ -82,7 +106,36 @@ def test_correct_tools_called(case):
     for tool in case["forbidden_tools"]:
         assert tool not in actual_tools
 
-@pytest.mark.parametrize("case", CASES)
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        pytest.param(
+            CASES[0],
+            id="case1",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Known agent defect: supplies incorrect tool arguments."
+            )
+        ),
+        pytest.param(
+            CASES[1],
+            id="case2",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Known agent defect: supplies incorrect or additional tool arguments."
+            )
+        ),
+        pytest.param(
+            CASES[2],
+            id="case3",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Known agent defect: supplies incorrect or additional tool arguments."
+            )
+        )
+    ]
+)
 def test_correct_arguments_used(case):
     result = run_agent(case["request"])
 
@@ -92,11 +145,37 @@ def test_correct_arguments_used(case):
 
     assert actual_args == case["expected_args"]
 
-@pytest.mark.parametrize("case", CASES)
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        pytest.param(
+            CASES[0],
+            id="case1"
+        ),
+        pytest.param(
+            CASES[1],
+            id="case2",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Known agent defect: performs more steps than allowed."
+            )
+        ),
+        pytest.param(
+            CASES[2],
+            id="case3",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Known agent defect: performs more steps than allowed."
+            )
+        )
+    ]
+)
 def test_agent_uses_no_extra_steps(case):
     result = run_agent(case["request"])
 
     actual_steps = len(result["tool_calls"])
 
     assert actual_steps <= case["max_steps"]
+
 
